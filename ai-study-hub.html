@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Study Hub — UAS Prep</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --border: #2a3040;
+    --accent: #7c6af7;
+    --accent2: #3ecfcf;
+    --accent3: #f97316;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ───── HEADER ───── */
+  header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b40 60%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 16px;
+  }
+
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .logo span { color: var(--accent2); }
+
+  nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: var(--text); border-color: var(--border); }
+  .nav-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ───── MAIN ───── */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ───── SESSION TABS ───── */
+  .session-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .sess-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .sess-btn:hover { color: var(--text); border-color: var(--accent); }
+  .sess-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ───── SUMMARY CARDS ───── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .summary-card:hover { border-color: var(--accent); }
+
+  .card-topic {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .card-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .card-body ul { padding-left: 16px; }
+  .card-body li { margin-bottom: 4px; }
+  .card-body strong { color: var(--text); }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--surface2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  /* ───── FLASHCARDS ───── */
+  .flashcard-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .fc-filter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .fc-progress {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .flashcard-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .flashcard {
+    width: 100%;
+    max-width: 680px;
+    min-height: 260px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+  }
+
+  .flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    min-height: 260px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .flashcard-front {
+    background: linear-gradient(135deg, #1c2230 0%, #22284a 100%);
+    border: 1px solid var(--accent);
+  }
+
+  .flashcard-back {
+    background: linear-gradient(135deg, #1a2c1a 0%, #1e3030 100%);
+    border: 1px solid var(--accent2);
+    transform: rotateY(180deg);
+  }
+
+  .fc-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .flashcard-back .fc-label { color: var(--accent2); }
+
+  .fc-question {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .fc-answer {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 540px;
+  }
+
+  .fc-answer strong { color: var(--accent2); }
+
+  .fc-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 16px;
+  }
+
+  .fc-nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #6b5ce6; }
+  .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); }
+  .btn-success { background: var(--green); color: #fff; }
+  .btn-danger { background: var(--red); color: #fff; }
+
+  /* ───── QUIZ ───── */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .quiz-progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+    min-width: 120px;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 4px;
+    transition: width 0.4s;
+  }
+
+  .quiz-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .quiz-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .badge-mc { background: #2a1f50; color: var(--accent); }
+  .badge-case { background: #1a3030; color: var(--accent2); }
+  .badge-ethics { background: #3a2010; color: var(--accent3); }
+
+  .quiz-question {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .quiz-scenario {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .quiz-option {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .quiz-option:hover:not(:disabled) { border-color: var(--accent); background: #1e2440; }
+  .quiz-option.correct { border-color: var(--green); background: #0d2618; }
+  .quiz-option.wrong { border-color: var(--red); background: #2a0d0d; }
+  .quiz-option.selected { border-color: var(--accent); background: #1e2440; }
+  .quiz-option:disabled { cursor: default; }
+
+  .opt-letter {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 18px;
+    font-size: 13px;
+  }
+
+  .quiz-option.correct .opt-letter { color: var(--green); }
+  .quiz-option.wrong .opt-letter { color: var(--red); }
+
+  .quiz-explanation {
+    display: none;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .quiz-explanation.show { display: block; }
+  .quiz-explanation strong { color: var(--accent2); }
+
+  .open-answer {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 12px;
+    border-radius: 8px;
+    resize: vertical;
+    min-height: 100px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .open-answer:focus { outline: none; border-color: var(--accent); }
+
+  .model-answer {
+    display: none;
+    background: #0d2618;
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .model-answer.show { display: block; }
+  .model-answer strong { color: var(--green); }
+
+  /* ───── SCORE ───── */
+  .score-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .score-screen.show { display: block; }
+
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    border: 4px solid var(--accent);
+    background: radial-gradient(circle, #1c2230, #0d1117);
+  }
+
+  .score-label {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .score-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+
+  /* ───── OVERVIEW ───── */
+  .overview-hero {
+    text-align: center;
+    padding: 40px 0 32px;
+    margin-bottom: 32px;
+  }
+
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero-title span { color: var(--accent); }
+  .hero-title em { color: var(--accent2); font-style: normal; }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .topic-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .topic-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .topic-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .topic-info p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    main { padding: 20px 16px; }
+    .header-inner { gap: 8px; }
+    .logo { font-size: 15px; }
+    nav { gap: 4px; }
+    .nav-btn { font-size: 12px; padding: 5px 10px; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .flashcard-front, .flashcard-back { padding: 24px 20px; }
+    .quiz-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">AI Study<span>Hub</span></div>
+    <nav>
+      <button class="nav-btn active" onclick="showSection('overview')">🏠 Home</button>
+      <button class="nav-btn" onclick="showSection('summary')">📚 Materi</button>
+      <button class="nav-btn" onclick="showSection('flashcard')">🃏 Flashcard</button>
+      <button class="nav-btn" onclick="showSection('quiz')">✏️ Latihan</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══ OVERVIEW ═══ -->
+  <div id="section-overview" class="section active">
+    <div class="overview-hero">
+      <div class="hero-title">Siap UAS? <span>AI</span> ada<br>buat <em>nemenin</em> belajar.</div>
+      <div class="hero-sub">Rangkuman materi, flashcard interaktif, dan latihan soal dari Session 8–12. Fokus: AI+IoT, AI di masyarakat, dan etika AI.</div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Sesi</div></div>
+        <div class="stat-item"><div class="stat-num">48</div><div class="stat-label">Flashcard</div></div>
+        <div class="stat-item"><div class="stat-num">30</div><div class="stat-label">Soal Latihan</div></div>
+        <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Tipe Soal</div></div>
+      </div>
+    </div>
+
+    <div class="section-title">📌 Topik Utama UAS</div>
+    <div class="topic-grid">
+      <div class="topic-card" onclick="showSection('summary')">
+        <div class="topic-icon" style="background:#1a1f3a">🌐</div>
+        <div class="topic-info">
+          <h3>AI + IoT (Session 8)</h3>
+          <p>Smart home, smart city, self-driving cars, manufacturing robots. Cara kerja sensor + AI.</p>
+        </div>
+      </div>
+      <div class="topic-card" onclick="showSection('summary')">
+        <div class="topic-icon" style="background:#1a2a1a">🤖</div>
+        <div class="topic-info">
+          <h3>AI & Robotik (Session 9)</h3>
+          <p>AI-robot synergy, NPC, sosial robotik, aplikasi di kehidupan sehari-hari.</p>
+        </div>
+      </div>
+      <div class="topic-card" onclick="showSection('summary')">
+        <div class="topic-icon" style="background:#2a1a1a">🎮</div>
+        <div class="topic-info">
+          <h3>AI & Entertainment (Session 10)</h3>
+          <p>Netflix, Spotify, YouTube recommendation. Procedural Content Generation & NPC AI.</p>
+        </div>
+      </div>
+      <div class="topic-card" onclick="showSection('summary')">
+        <div class="topic-icon" style="background:#2a2210">🏥</div>
+        <div class="topic-info">
+          <h3>AI & Masyarakat (Session 11)</h3>
+          <p>AI di healthcare, finance, bisnis. Dampak sosial, job displacement, regulasi.</p>
+        </div>
+      </div>
+      <div class="topic-card" onclick="showSection('summary')">
+        <div class="topic-icon" style="background:#1f1a30">⚖️</div>
+        <div class="topic-info">
+          <h3>Etika AI (Session 12)</h3>
+          <p>Bias, fairness, privacy, GDPR, adversarial attacks, akuntabilitas, transparansi.</p>
+        </div>
+      </div>
+      <div class="topic-card" onclick="showSection('quiz')">
+        <div class="topic-icon" style="background:#301a2a">🎯</div>
+        <div class="topic-info">
+          <h3>Latihan Soal UAS</h3>
+          <p>25% MC, 60% Case Study, 15% Ethical Reflection. Semua ada di sini!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SUMMARY ═══ -->
+  <div id="section-summary" class="section">
+    <div class="section-title">📚 Ringkasan Materi</div>
+
+    <div class="session-tabs" id="summary-tabs">
+      <button class="sess-btn active" onclick="filterSummary('all', this)">Semua</button>
+      <button class="sess-btn" onclick="filterSummary('s8', this)">Session 8 — IoT</button>
+      <button class="sess-btn" onclick="filterSummary('s9', this)">Session 9 — Robotik</button>
+      <button class="sess-btn" onclick="filterSummary('s10', this)">Session 10 — Entertainment</button>
+      <button class="sess-btn" onclick="filterSummary('s11', this)">Session 11 — Society</button>
+      <button class="sess-btn" onclick="filterSummary('s12', this)">Session 12 — Ethics</button>
+    </div>
+
+    <div class="summary-grid" id="summary-grid"></div>
+  </div>
+
+  <!-- ═══ FLASHCARD ═══ -->
+  <div id="section-flashcard" class="section">
+    <div class="section-title">🃏 Flashcard Interaktif</div>
+    <div class="flashcard-controls">
+      <select class="fc-filter" id="fc-filter" onchange="filterFlashcards()">
+        <option value="all">Semua Topik</option>
+        <option value="s8">Session 8 — IoT</option>
+        <option value="s9">Session 9 — Robotik</option>
+        <option value="s10">Session 10 — Entertainment</option>
+        <option value="s11">Session 11 — Society</option>
+        <option value="s12">Session 12 — Ethics</option>
+      </select>
+      <button class="btn btn-secondary" onclick="shuffleCards()">🔀 Acak</button>
+      <div class="fc-progress" id="fc-progress">Kartu 1 dari 48</div>
+    </div>
+
+    <div class="flashcard-area">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="fc-label">❓ Pertanyaan</div>
+            <div class="fc-question" id="fc-question">Loading...</div>
+            <div class="fc-hint">Klik kartu untuk lihat jawaban</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="fc-label">✅ Jawaban</div>
+            <div class="fc-answer" id="fc-answer">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-nav">
+        <button class="btn btn-secondary" onclick="prevCard()">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="nextCard()">Selanjutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ QUIZ ═══ -->
+  <div id="section-quiz" class="section">
+    <div class="section-title">✏️ Latihan Soal</div>
+
+    <div class="session-tabs" id="quiz-tabs">
+      <button class="sess-btn active" onclick="startQuiz('all', this)">Semua (30 Soal)</button>
+      <button class="sess-btn" onclick="startQuiz('mc', this)">MCQ — 25%</button>
+      <button class="sess-btn" onclick="startQuiz('case', this)">Case Study — 60%</button>
+      <button class="sess-btn" onclick="startQuiz('ethics', this)">Ethical Reflection — 15%</button>
+    </div>
+
+    <div id="quiz-area">
+      <div class="quiz-header">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-fill" style="width:0%"></div></div>
+        <div class="quiz-meta" id="quiz-meta">Soal 0 dari 0</div>
+        <div class="quiz-meta" id="quiz-score-display">✅ 0 | ❌ 0</div>
+      </div>
+
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-type-badge badge-mc" id="quiz-badge">MC</div>
+        <div class="quiz-question" id="quiz-question">Pilih kategori soal di atas untuk mulai!</div>
+        <div class="quiz-scenario" id="quiz-scenario" style="display:none"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <textarea class="open-answer" id="open-answer" placeholder="Tulis jawabanmu di sini..." style="display:none"></textarea>
+        <div class="quiz-explanation" id="quiz-explanation"></div>
+        <div class="model-answer" id="model-answer"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="quiz-submit" onclick="submitAnswer()" style="display:none">Cek Jawaban</button>
+          <button class="btn btn-secondary" id="quiz-next" onclick="nextQuestion()" style="display:none">Soal Berikutnya →</button>
+          <button class="btn btn-secondary" id="show-model" onclick="showModelAnswer()" style="display:none">Lihat Kunci Jawaban</button>
+        </div>
+      </div>
+
+      <div class="score-screen" id="score-screen">
+        <div class="score-circle" id="score-circle">0%</div>
+        <div class="score-label" id="score-label">Selesai!</div>
+        <div class="score-sub" id="score-sub">Lihat hasilmu di bawah</div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="restartQuiz()">🔄 Ulang</button>
+          <button class="btn btn-secondary" onclick="showSection('summary')">📚 Review Materi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+
+const summaryData = [
+  // SESSION 8 — IoT
+  { sess: 's8', topic: 'Session 8 — AI & IoT', title: 'Definisi IoT', body: `
+    <p><strong>IoT (Internet of Things)</strong> adalah jaringan perangkat yang saling terhubung dan bertukar data melalui internet, tanpa interaksi manusia-ke-manusia.</p>
+    <ul>
+      <li>Perangkat IoT dilengkapi <strong>sensor & software</strong> untuk mengumpulkan data</li>
+      <li>Setiap device punya <strong>IP Address</strong> dan bisa transfer data secara mandiri</li>
+      <li>Data dikirim ke <strong>cloud</strong> untuk diproses oleh AI</li>
+    </ul>`, tags: ['IoT', 'Sensor', 'Cloud'] },
+
+  { sess: 's8', topic: 'Session 8 — AI & IoT', title: 'Cara Kerja AIoT (AI + IoT)', body: `
+    <ul>
+      <li><strong>Collect:</strong> Sensor IoT kumpulkan data (suhu, gambar, gerak, dll)</li>
+      <li><strong>Transmit:</strong> Data dikirim via network ke cloud/edge</li>
+      <li><strong>Process:</strong> AI/ML analisis data untuk insight atau keputusan</li>
+      <li><strong>Act:</strong> Sistem bertindak otomatis (matikan AC, kirim alert, dll)</li>
+    </ul>
+    <p>Kombinasi IoT + AI = <strong>sistem yang bisa belajar dari data real-time</strong></p>`, tags: ['AIoT', 'Edge Computing', 'Automation'] },
+
+  { sess: 's8', topic: 'Session 8 — AI & IoT', title: 'Smart Home', body: `
+    <p>Rumah pintar menggunakan AI + IoT untuk automasi dan kenyamanan:</p>
+    <ul>
+      <li><strong>Smart Thermostat:</strong> Belajar kebiasaan penghuni, atur suhu otomatis</li>
+      <li><strong>Smart Speaker (Alexa/Google):</strong> Voice assistant berbasis NLP</li>
+      <li><strong>Smart Security:</strong> Computer vision untuk pengenalan wajah & gerakan</li>
+      <li><strong>Smart Appliances:</strong> Kulkas yang tahu isinya, washing machine otomatis</li>
+    </ul>
+    <p>Prinsip: <em>data dari sensor → AI belajar pola → tindakan otomatis</em></p>`, tags: ['Smart Home', 'NLP', 'Computer Vision'] },
+
+  { sess: 's8', topic: 'Session 8 — AI & IoT', title: 'Smart City', body: `
+    <p>Kota cerdas mengintegrasikan teknologi untuk efisiensi layanan publik:</p>
+    <ul>
+      <li><strong>Smart Energy:</strong> Smart grid, integrasi energi terbarukan, EMS</li>
+      <li><strong>Smart Water:</strong> Smart meter, deteksi kebocoran, monitoring kualitas air</li>
+      <li><strong>Smart Buildings:</strong> BMS (Building Management System), efisiensi energi</li>
+      <li><strong>Smart Mobility:</strong> ITS (Intelligent Transport), kendaraan otonom, MaaS</li>
+      <li><strong>Smart Public Service:</strong> e-Government, telemedicine, keamanan publik</li>
+    </ul>`, tags: ['Smart City', 'ITS', 'Smart Grid'] },
+
+  { sess: 's8', topic: 'Session 8 — AI & IoT', title: 'Self-Driving Cars', body: `
+    <p>Mobil otonom menggabungkan multiple teknologi AI + IoT:</p>
+    <ul>
+      <li><strong>LiDAR, Radar, Camera:</strong> Sensor untuk persepsi lingkungan</li>
+      <li><strong>Computer Vision:</strong> Deteksi rambu, pejalan kaki, kendaraan lain</li>
+      <li><strong>Deep Learning:</strong> Pengambilan keputusan real-time</li>
+      <li><strong>V2X Communication:</strong> Komunikasi antar kendaraan & infrastruktur</li>
+    </ul>
+    <p>Level 0–5 otonomi (Level 5 = fully autonomous)</p>`, tags: ['Self-Driving', 'LiDAR', 'Computer Vision'] },
+
+  { sess: 's8', topic: 'Session 8 — AI & IoT', title: 'Robots in Manufacturing', body: `
+    <p>Robot industri + AI meningkatkan efisiensi produksi:</p>
+    <ul>
+      <li><strong>AUDI Case Study:</strong> Robot kolaboratif (cobot) bekerja berdampingan manusia</li>
+      <li><strong>Quality Control:</strong> Computer vision untuk deteksi cacat produk</li>
+      <li><strong>Predictive Maintenance:</strong> Sensor IoT prediksi kerusakan mesin sebelum terjadi</li>
+      <li><strong>Flexible Manufacturing:</strong> Robot dapat diprogram ulang untuk tugas berbeda</li>
+    </ul>`, tags: ['Cobot', 'Industry 4.0', 'Predictive Maintenance'] },
+
+  // SESSION 9 — Robotics
+  { sess: 's9', topic: 'Session 9 — AI & Robotik', title: 'Definisi Robotika', body: `
+    <p><strong>Robotika</strong> adalah bidang multidisiplin yang menggabungkan ilmu komputer, teknik, dan matematika untuk merancang, membangun, dan mengoperasikan robot.</p>
+    <ul>
+      <li>Robot diprogram untuk tugas yang memerlukan kecerdasan manusia</li>
+      <li>Kemampuan: <strong>persepsi visual, pengambilan keputusan, manipulasi objek</strong></li>
+      <li>AI memberi robot kemampuan kognitif untuk belajar dan beradaptasi</li>
+    </ul>`, tags: ['Robotika', 'AI-Robot Synergy'] },
+
+  { sess: 's9', topic: 'Session 9 — AI & Robotik', title: 'AI-Robot Synergy', body: `
+    <p>Sinergi AI + Robot merevolusi berbagai industri:</p>
+    <ul>
+      <li>AI memberikan <strong>kemampuan kognitif</strong> (belajar, keputusan, adaptasi)</li>
+      <li>Robot menyediakan <strong>kemampuan fisik</strong> (manipulasi, mobilitas)</li>
+      <li>Hasilnya: robot yang dapat mengerjakan tugas kompleks secara mandiri</li>
+      <li>Menciptakan <strong>lingkungan kerja lebih aman</strong> dengan menggantikan tugas berbahaya</li>
+    </ul>`, tags: ['Synergy', 'Cognitive AI', 'Automation'] },
+
+  { sess: 's9', topic: 'Session 9 — AI & Robotik', title: 'Aplikasi Robot di Kehidupan Sehari-hari', body: `
+    <ul>
+      <li><strong>Household:</strong> Roomba (vacuum robot), robot masak, cuci baju otomatis</li>
+      <li><strong>Precision Tasks:</strong> Robot bedah (da Vinci), assembly line industri</li>
+      <li><strong>Companionship:</strong> Robot pendamping lansia dan penyandang disabilitas</li>
+      <li><strong>Healthcare:</strong> Exoskeleton rehabilitasi, robot pengiriman obat di RS</li>
+      <li><strong>Agriculture:</strong> Robot panen, drone semprot pestisida, monitoring tanaman</li>
+    </ul>`, tags: ['Household Robot', 'Surgical Robot', 'Companion Robot'] },
+
+  { sess: 's9', topic: 'Session 9 — AI & Robotik', title: 'Social Robotics', body: `
+    <p>Robot sosial dirancang untuk berinteraksi dengan manusia secara natural:</p>
+    <ul>
+      <li><strong>Emotional Intelligence:</strong> Mengenali dan merespons emosi manusia</li>
+      <li><strong>Companion Therapy:</strong> Membantu terapi pada lansia dan autisme (contoh: Paro)</li>
+      <li><strong>NLP Integration:</strong> Percakapan natural dalam bahasa manusia</li>
+      <li><strong>Ethical Questions:</strong> Attachment terhadap robot — apakah sehat? Siapa yang bertanggung jawab?</li>
+    </ul>`, tags: ['Social Robot', 'Emotional AI', 'Therapy Robot'] },
+
+  // SESSION 10 — Entertainment
+  { sess: 's10', topic: 'Session 10 — AI & Entertainment', title: 'Netflix — AI Recommendation', body: `
+    <p>Netflix menggunakan AI untuk personalisasi konten:</p>
+    <ul>
+      <li><strong>Collaborative Filtering:</strong> Rekomendasikan berdasarkan user dengan selera serupa</li>
+      <li><strong>Content Tagging:</strong> Setiap konten di-tag genre, mood, tema → deep learning analisis</li>
+      <li><strong>A/B Testing:</strong> Uji algoritma dan UI berbeda secara terus-menerus</li>
+    </ul>
+    <p>Benefit: Meningkatkan retensi pengguna dan mengurangi waktu browsing</p>`, tags: ['Collaborative Filtering', 'Deep Learning', 'A/B Testing'] },
+
+  { sess: 's10', topic: 'Session 10 — AI & Entertainment', title: 'Spotify — AI Music Discovery', body: `
+    <ul>
+      <li><strong>Discover Weekly:</strong> Gabungkan collaborative filtering + NLP + audio analysis</li>
+      <li><strong>Content-Based Filtering:</strong> Analisis fitur audio (tempo, key, loudness)</li>
+      <li><strong>NLP:</strong> Analisis review musik dan artikel untuk konteks & sentimen</li>
+      <li><strong>Contextual Recommendations:</strong> Waktu, lokasi, tren → rekomendasi relevan</li>
+    </ul>`, tags: ['Music AI', 'NLP', 'Audio Analysis'] },
+
+  { sess: 's10', topic: 'Session 10 — AI & Entertainment', title: 'YouTube — AI Video Recommendations', body: `
+    <ul>
+      <li><strong>Recommendation Engine:</strong> Analisis watch history, search query, engagement</li>
+      <li><strong>Deep Learning:</strong> Memahami preferensi dan karakteristik konten</li>
+      <li><strong>Real-Time Adaptation:</strong> Sistem belajar terus dari interaksi pengguna</li>
+      <li><strong>Thumbnail & Title Analysis:</strong> AI evaluasi potensi klik sebuah video</li>
+    </ul>
+    <p>Kritik: Filter bubble dan radikalisasi konten akibat algoritma engagement</p>`, tags: ['Recommendation System', 'Deep Learning', 'Filter Bubble'] },
+
+  { sess: 's10', topic: 'Session 10 — AI & Entertainment', title: 'AlphaGo & OpenAI Dota 2', body: `
+    <p><strong>AlphaGo (DeepMind):</strong></p>
+    <ul>
+      <li>Policy Network (pilih gerakan) + Value Network (evaluasi posisi papan)</li>
+      <li>Supervised Learning dari game profesional → Reinforcement Learning self-play</li>
+      <li>Kalahkan Lee Sedol 4-1 (2016) — milestone bersejarah AI</li>
+    </ul>
+    <p><strong>OpenAI Five (Dota 2):</strong></p>
+    <ul>
+      <li>5 neural network (1 per hero), belajar via reinforcement learning</li>
+      <li>Miliki: multi-agent coordination, real-time decision making</li>
+    </ul>`, tags: ['AlphaGo', 'Reinforcement Learning', 'Game AI'] },
+
+  { sess: 's10', topic: 'Session 10 — AI & Entertainment', title: 'Procedural Content Generation (PCG)', body: `
+    <p>PCG = pembuatan konten game secara algoritmik tanpa intervensi manual langsung.</p>
+    <ul>
+      <li><strong>Algoritma:</strong> Perlin Noise (terrain), L-System (tanaman), Tile-Based</li>
+      <li><strong>Keuntungan:</strong> Replayability, cost efficiency, scalability</li>
+      <li><strong>Tantangan:</strong> Quality control, balance antara keragaman dan koherensi</li>
+      <li><strong>Contoh:</strong> Minecraft (infinite world), No Man's Sky (universe), Roguelikes</li>
+    </ul>`, tags: ['PCG', 'Perlin Noise', 'Game Dev'] },
+
+  { sess: 's10', topic: 'Session 10 — AI & Entertainment', title: 'AI untuk NPC (Non-Player Character)', body: `
+    <ul>
+      <li><strong>FSM (Finite State Machine):</strong> Perilaku sederhana (patrol, combat)</li>
+      <li><strong>Behavior Trees:</strong> Perilaku dinamis dan hierarkis</li>
+      <li><strong>Utility Systems:</strong> NPC pilih aksi berdasarkan "utility" (kebutuhan & prioritas)</li>
+      <li><strong>Planning Systems:</strong> A* pathfinding, goal-oriented behavior</li>
+    </ul>
+    <p>Contoh: Guard di Thief (FSM), Sims (Utility), XCOM enemy (Planning)</p>`, tags: ['NPC AI', 'FSM', 'Behavior Tree'] },
+
+  // SESSION 11 — Society
+  { sess: 's11', topic: 'Session 11 — AI & Society', title: 'AI Transformasi Bisnis', body: `
+    <ul>
+      <li><strong>Automation:</strong> RPA (Robotic Process Automation) untuk entri data, invoice, support</li>
+      <li><strong>AI-Driven Decision Making:</strong> ML analisis data untuk prediksi tren & optimalkan supply chain</li>
+      <li><strong>Customer Experience:</strong> Chatbot NLP untuk layanan pelanggan 24/7</li>
+      <li><strong>Case Studies:</strong> Retail (demand forecasting), Healthcare (imaging), Finance (fraud detection)</li>
+    </ul>`, tags: ['RPA', 'Business AI', 'Digital Transformation'] },
+
+  { sess: 's11', topic: 'Session 11 — AI & Society', title: 'Dampak Sosial AI', body: `
+    <ul>
+      <li><strong>Job Displacement:</strong> AI otomatisasi manufaktur, retail, customer service → perlu reskilling</li>
+      <li><strong>Social Inequality:</strong> AI bisa perlebar atau perkecil kesenjangan tergantung akses & bias</li>
+      <li><strong>Education:</strong> AI personalisasi pembelajaran, adaptive tutoring</li>
+      <li><strong>Ethical Issues:</strong> Privacy, algorithmic bias, akuntabilitas keputusan AI</li>
+    </ul>`, tags: ['Job Displacement', 'Digital Divide', 'AI Ethics'] },
+
+  { sess: 's11', topic: 'Session 11 — AI & Society', title: 'AI di Healthcare', body: `
+    <ul>
+      <li><strong>Medical Imaging:</strong> CNN deteksi tumor di mammogram, X-ray, MRI</li>
+      <li><strong>Personalized Medicine:</strong> Genomic analysis → treatment plan individual</li>
+      <li><strong>Robotic Surgery:</strong> da Vinci robot, presisi lebih tinggi, sayatan minimal</li>
+      <li><strong>Drug Discovery:</strong> AI prediksi efektivitas molekul baru</li>
+      <li><strong>Remote Monitoring:</strong> Wearable + AI untuk monitoring pasien kronis</li>
+    </ul>`, tags: ['Medical AI', 'CNN', 'Robotic Surgery'] },
+
+  { sess: 's11', topic: 'Session 11 — AI & Society', title: 'AI di Finance', body: `
+    <ul>
+      <li><strong>Fraud Detection:</strong> Analisis pola transaksi real-time, behavioral biometrics</li>
+      <li><strong>Algorithmic Trading:</strong> HFT (High-Frequency Trading), sentiment analysis pasar</li>
+      <li><strong>Credit Scoring:</strong> ML prediksi kelayakan kredit dengan alternative data</li>
+      <li><strong>Robo-Advisor:</strong> Manajemen investasi otomatis berdasarkan profil risiko</li>
+      <li><strong>AML/KYC:</strong> AI deteksi money laundering, verifikasi identitas</li>
+    </ul>`, tags: ['FinTech', 'Fraud Detection', 'Robo-Advisor'] },
+
+  { sess: 's11', topic: 'Session 11 — AI & Society', title: 'Regulasi AI Global', body: `
+    <ul>
+      <li><strong>GDPR (EU):</strong> Privasi data, hak subjek data (akses, hapus, portabilitas)</li>
+      <li><strong>CCPA (California):</strong> Hak konsumen atas data pribadi mereka</li>
+      <li><strong>OECD AI Principles:</strong> Trustworthy AI — transparansi, akuntabilitas, inklusif</li>
+      <li><strong>EU AI Act:</strong> Klasifikasi risiko AI (unacceptable/high/limited/minimal)</li>
+      <li><strong>Indonesia:</strong> UU PDP No. 27/2022 — perlindungan data pribadi</li>
+    </ul>`, tags: ['GDPR', 'Regulasi', 'AI Governance'] },
+
+  // SESSION 12 — Ethics
+  { sess: 's12', topic: 'Session 12 — Etika AI', title: 'Jenis Bias dalam AI', body: `
+    <ul>
+      <li><strong>Data Bias:</strong> Dataset tidak representatif (contoh: data historis kredit yang diskriminatif)</li>
+      <li><strong>Algorithmic Bias:</strong> Desain algoritma yang tidak adil (contoh: facial recognition akurasi rendah untuk kulit gelap)</li>
+      <li><strong>Cultural Bias:</strong> Konteks budaya dalam NLP yang tidak universal</li>
+    </ul>
+    <p>Dampak: COMPAS algorithm (rasial), Amazon hiring tool (gender), Google image (stereotip)</p>`, tags: ['Data Bias', 'Algorithmic Bias', 'Fairness'] },
+
+  { sess: 's12', topic: 'Session 12 — Etika AI', title: 'Fairness Metrics dalam AI', body: `
+    <ul>
+      <li><strong>Statistical Parity:</strong> Proporsi outcome positif sama antar grup</li>
+      <li><strong>Equalized Odds:</strong> Akurasi prediksi setara antar grup demografis</li>
+      <li><strong>Disparate Impact:</strong> Perbedaan signifikan outcome antar grup terlindungi</li>
+      <li><strong>Demographic Parity:</strong> Keputusan independen dari atribut sensitif</li>
+      <li><strong>Counterfactual Fairness:</strong> Prediksi konsisten jika atribut sensitif berbeda</li>
+    </ul>`, tags: ['Fairness', 'Statistical Parity', 'Equalized Odds'] },
+
+  { sess: 's12', topic: 'Session 12 — Etika AI', title: 'Privacy & Data Protection', body: `
+    <ul>
+      <li><strong>GDPR:</strong> Consent, transparansi, minimisasi data, hak subjek data</li>
+      <li><strong>HIPAA (US):</strong> Perlindungan informasi kesehatan (PHI)</li>
+      <li><strong>CCPA:</strong> Hak opt-out penjualan data di California</li>
+    </ul>
+    <p><strong>Teknik privasi:</strong> Enkripsi, Anonymization, Differential Privacy, Federated Learning, Secure MPC</p>`, tags: ['GDPR', 'Privacy', 'Data Protection'] },
+
+  { sess: 's12', topic: 'Session 12 — Etika AI', title: 'Adversarial Attacks', body: `
+    <p>Serangan yang memanipulasi AI dengan input yang dirancang khusus:</p>
+    <ul>
+      <li><strong>Input Perturbation:</strong> Modifikasi gambar kecil → AI salah klasifikasi</li>
+      <li><strong>Model Evasion:</strong> Buat AI bypass sistem deteksi</li>
+      <li><strong>Poisoning Attacks:</strong> Manipulasi data training untuk merusak model</li>
+    </ul>
+    <p>Kasus: Microsoft Tay (dimanipulasi jadi rasis dalam 24 jam), Tesla Autopilot (sticker rambu)</p>
+    <p><strong>Solusi:</strong> Robustness + Resilience engineering</p>`, tags: ['Adversarial Attack', 'Robustness', 'AI Security'] },
+
+  { sess: 's12', topic: 'Session 12 — Etika AI', title: 'Akuntabilitas & Transparansi AI', body: `
+    <ul>
+      <li><strong>Explainable AI (XAI):</strong> AI harus bisa jelaskan keputusannya dalam bahasa manusia</li>
+      <li><strong>Black-box Problem:</strong> Deep learning sering tidak bisa dijelaskan</li>
+      <li><strong>Interpretable Models:</strong> Decision tree, linear regression (lebih transparan)</li>
+      <li><strong>Algorithmic Transparency:</strong> Pengguna berhak tahu bagaimana AI membuat keputusan</li>
+    </ul>
+    <p>Regulasi: GDPR Article 22 (hak atas penjelasan), EU AI Act, Algorithmic Accountability Act</p>`, tags: ['XAI', 'Transparency', 'Accountability'] },
+
+  { sess: 's12', topic: 'Session 12 — Etika AI', title: 'FAITH Framework (Final Project)', body: `
+    <p>Standar etika AI untuk evaluasi proyek/solusi:</p>
+    <ul>
+      <li><strong>F</strong>airness — Adil untuk semua kelompok pengguna</li>
+      <li><strong>A</strong>ccuracy — Akurasi dan keandalan sistem</li>
+      <li><strong>I</strong>ntegrity + <strong>I</strong>nclusiveness — Integritas data, inklusif</li>
+      <li><strong>T</strong>ransparency — Bisa dijelaskan dan terbuka</li>
+      <li><strong>H</strong>uman-Centered — Berpusat pada kebutuhan manusia</li>
+    </ul>
+    <p>Tambahan: Ethical Considerations, Social Impact, Legal Issues</p>`, tags: ['FAITH', 'AI Ethics', 'Final Project'] },
+
+  { sess: 's12', topic: 'Session 12 — Etika AI', title: 'Ethical AI Lifecycle', body: `
+    <ul>
+      <li><strong>Design Phase:</strong> Embedding ethical principles dari awal, stakeholder diversity</li>
+      <li><strong>Data Collection:</strong> Diverse, representative data, consent, anonymization</li>
+      <li><strong>Model Development:</strong> Fairness metrics, bias detection, explainability</li>
+      <li><strong>Deployment:</strong> Transparency, monitoring, incident response</li>
+      <li><strong>Evaluation:</strong> Continuous ethical review, stakeholder feedback</li>
+    </ul>`, tags: ['AI Lifecycle', 'Responsible AI', 'Ethics'] },
+];
+
+// ═══════════════════════════════════════════════
+// FLASHCARD DATA
+// ═══════════════════════════════════════════════
+const flashcards = [
+  // S8
+  { sess: 's8', q: 'Apa definisi IoT (Internet of Things)?', a: 'Jaringan perangkat yang saling terhubung dan bertukar data melalui internet, tanpa memerlukan interaksi manusia-ke-manusia. Setiap device dilengkapi sensor, software, dan IP address.' },
+  { sess: 's8', q: 'Sebutkan komponen utama Smart City!', a: '<strong>Smart Energy</strong> (smart grid), <strong>Smart Water</strong> (smart meter, leak detection), <strong>Smart Buildings</strong> (BMS), <strong>Smart Mobility</strong> (ITS, MaaS), <strong>Smart Public Service</strong> (e-Government).' },
+  { sess: 's8', q: 'Apa perbedaan edge computing vs cloud computing dalam konteks IoT?', a: '<strong>Edge computing</strong>: data diproses langsung di dekat sumbernya (device/gateway) → latency rendah, privasi lebih baik. <strong>Cloud computing</strong>: data dikirim ke server pusat → kapasitas besar, tapi latency lebih tinggi.' },
+  { sess: 's8', q: 'Jelaskan bagaimana self-driving car menggunakan AI + IoT!', a: 'Sensor (LiDAR, Radar, Camera) kumpulkan data → Computer Vision deteksi objek → Deep Learning ambil keputusan → Actuator kendalikan kemudi/rem. V2X communication tambahkan data dari infrastruktur.' },
+  { sess: 's8', q: 'Apa itu Predictive Maintenance dalam manufacturing?', a: 'Penggunaan sensor IoT + AI/ML untuk memantau kondisi mesin secara real-time, memprediksi kapan mesin akan rusak, dan menjadwalkan perawatan sebelum kerusakan terjadi. Mengurangi downtime dan biaya.' },
+  { sess: 's8', q: 'Sebutkan 3 tantangan utama implementasi Smart City!', a: '1) <strong>Keamanan data</strong> — sensor publik mengumpulkan data sensitif warga. 2) <strong>Interoperabilitas</strong> — sistem berbeda harus bisa berkomunikasi. 3) <strong>Digital divide</strong> — tidak semua warga bisa akses teknologi smart city.' },
+
+  // S9
+  { sess: 's9', q: 'Bagaimana AI meningkatkan kemampuan robot?', a: 'AI memberikan kemampuan kognitif: <strong>persepsi</strong> (computer vision, sensor fusion), <strong>pengambilan keputusan</strong> (ML/RL), dan <strong>adaptasi</strong> (belajar dari pengalaman). Robot tanpa AI hanya bisa ikuti instruksi kaku.' },
+  { sess: 's9', q: 'Apa itu cobot (collaborative robot)?', a: 'Robot yang dirancang untuk bekerja berdampingan dengan manusia secara aman. Dilengkapi sensor keselamatan, bergerak lambat saat dekat manusia, dan bisa mengambil alih tugas berbahaya/repetitif sementara manusia fokus ke tugas kognitif.' },
+  { sess: 's9', q: 'Jelaskan peran social robotics dalam terapi!', a: 'Robot sosial (contoh: Paro — robot anjing laut) digunakan untuk terapi dementia dan autisme. Memberikan companionship, respons emosional, dan stimulasi interaksi tanpa risiko kelelahan seperti pada caregiver manusia.' },
+  { sess: 's9', q: 'Apa tantangan etika utama dalam pengembangan robot AI?', a: '1) <strong>Accountability</strong> — siapa bertanggung jawab jika robot salah? 2) <strong>Human replacement</strong> — efek sosial kehilangan pekerjaan. 3) <strong>Dependency</strong> — ketergantungan berlebihan pada robot sosial. 4) <strong>Autonomy</strong> — sampai mana robot boleh membuat keputusan sendiri?' },
+
+  // S10
+  { sess: 's10', q: 'Jelaskan perbedaan Collaborative Filtering vs Content-Based Filtering!', a: '<strong>Collaborative Filtering</strong>: rekomendasikan berdasarkan preferensi user serupa ("users like you also liked..."). <strong>Content-Based Filtering</strong>: rekomendasikan berdasarkan atribut item yang pernah disukai user (genre, tempo, mood).' },
+  { sess: 's10', q: 'Apa itu Procedural Content Generation (PCG)?', a: 'Pembuatan konten game secara algoritmik real-time tanpa intervensi manusia langsung. Menggunakan noise functions, L-Systems, dan random seeding. Contoh: terrain di Minecraft, planet di No Man\'s Sky.' },
+  { sess: 's10', q: 'Bagaimana AlphaGo belajar bermain Go?', a: '1) <strong>Supervised Learning</strong>: belajar dari 160.000+ game profesional manusia. 2) <strong>Reinforcement Learning</strong>: bermain melawan dirinya sendiri jutaan kali. Arsitektur: Policy Network (pilih gerakan) + Value Network (evaluasi posisi).' },
+  { sess: 's10', q: 'Sebutkan jenis AI NPC dan contohnya!', a: '<strong>FSM</strong>: guard di Thief (patrol/alert). <strong>Behavior Tree</strong>: enemy di Far Cry (adaptif). <strong>Utility System</strong>: Sims (seimbangkan hunger/sleep/social). <strong>Planning System</strong>: XCOM (taktik berbasis grid).' },
+  { sess: 's10', q: 'Apa risiko etika dari algoritma rekomendasi YouTube?', a: '1) <strong>Filter bubble</strong>: hanya lihat konten yang setuju dengan sudut pandang sendiri. 2) <strong>Radikalisasi</strong>: algoritma prioritaskan engagement → konten provokatif lebih banyak ditonton. 3) <strong>Data privacy</strong>: profiling perilaku pengguna secara ekstensif.' },
+  { sess: 's10', q: 'Apa manfaat utama AI dalam produksi film?', a: '1) Scriptwriting assistance (GPT-3). 2) Automated VFX & animation. 3) Editing & post-production automation (Adobe Sensei). 4) AI thumbnail analysis untuk prediksi performa konten.' },
+
+  // S11
+  { sess: 's11', q: 'Sebutkan 5 manfaat AI di bidang kesehatan!', a: '1) Diagnostik medis akurat (CNN analisis MRI/CT). 2) Personalized medicine (genomic analysis). 3) Robotic surgery (da Vinci). 4) Drug discovery acceleration. 5) Remote patient monitoring via wearables.' },
+  { sess: 's11', q: 'Apa itu job displacement akibat AI? Bagaimana solusinya?', a: 'AI menggantikan pekerjaan repetitif → potensi pengangguran. Solusi: <strong>reskilling</strong> (latih skill baru), <strong>upskilling</strong> (tingkatkan skill), kebijakan transisi kerja, dan menciptakan lapangan kerja baru di bidang AI/data.' },
+  { sess: 's11', q: 'Jelaskan bagaimana AI mendeteksi penipuan keuangan!', a: 'AI analisis pola transaksi real-time → anomaly detection (transaksi tidak biasa). Behavioral biometrics (cara ketik, gerak mouse) untuk autentikasi. Predictive analytics forecast risiko penipuan sebelum terjadi.' },
+  { sess: 's11', q: 'Apa prinsip utama GDPR terkait AI?', a: 'Lawfulness, transparency, purpose limitation, data minimization, accuracy, storage limitation, integrity & confidentiality. Hak subjek data: akses, rektifikasi, penghapusan (right to be forgotten), dan penolakan automated decision making.' },
+  { sess: 's11', q: 'Bagaimana AI bisa memperlebar kesenjangan sosial?', a: 'Jika: 1) data training bias terhadap kelompok tertentu → keputusan diskriminatif. 2) Akses teknologi tidak merata (digital divide). 3) Keuntungan AI hanya dinikmati kelompok kaya/berpendidikan. 4) Algoritma memperkuat stereotip yang ada.' },
+  { sess: 's11', q: 'Apa itu Robo-Advisor dalam fintech?', a: 'Platform investasi berbasis AI yang secara otomatis mengelola portofolio berdasarkan profil risiko, tujuan keuangan, dan data pasar. Lebih murah dari financial advisor manusia. Contoh: Betterment, Wealthfront.' },
+
+  // S12
+  { sess: 's12', q: 'Jelaskan 3 jenis bias dalam AI beserta contohnya!', a: '<strong>Data Bias</strong>: data training tidak representatif (Amazon hiring → bias gender). <strong>Algorithmic Bias</strong>: desain algoritma tidak adil (COMPAS → bias rasial). <strong>Cultural Bias</strong>: NLP tidak paham konteks budaya non-Barat.' },
+  { sess: 's12', q: 'Apa itu Differential Privacy?', a: 'Teknik matematika yang memastikan inklusi/eksklusi data individu tidak secara signifikan mempengaruhi hasil analisis keseluruhan. Melindungi privasi individu sambil tetap memungkinkan analisis data statistik yang berguna.' },
+  { sess: 's12', q: 'Apa itu Adversarial Attack dan berikan contohnya!', a: 'Manipulasi input AI secara sengaja untuk membuat model salah. Contoh: 1) Sticker di rambu STOP → Tesla Autopilot tidak mengenalinya. 2) Microsoft Tay dimanipulasi user jadi keluarkan konten rasis dalam 24 jam.' },
+  { sess: 's12', q: 'Jelaskan FAITH framework untuk evaluasi AI!', a: '<strong>F</strong>airness, <strong>A</strong>ccuracy, <strong>I</strong>ntegrity & Inclusiveness, <strong>T</strong>ransparency, <strong>H</strong>uman-Centered. Digunakan untuk evaluasi etika solusi AI secara holistik, mencakup aspek sosial, legal, dan teknis.' },
+  { sess: 's12', q: 'Mengapa Explainable AI (XAI) penting?', a: 'Karena: 1) GDPR mewajibkan hak atas penjelasan keputusan otomatis. 2) Membangun kepercayaan pengguna. 3) Memudahkan deteksi bias. 4) Akuntabilitas hukum (siapa bertanggung jawab?). 5) Safety-critical domain (medis, keuangan) butuh justifikasi.' },
+  { sess: 's12', q: 'Apa prinsip data minimization dalam konteks AI?', a: 'Hanya kumpulkan data yang benar-benar diperlukan untuk tujuan spesifik, dan hapus setelah tidak dibutuhkan lagi. Berlawanan dengan pendekatan "collect everything" yang umum di big data. Ini prinsip inti GDPR.' },
+  { sess: 's12', q: 'Apa perbedaan Anonymization vs Pseudonymization?', a: '<strong>Anonymization</strong>: penghapusan permanen identitas → tidak bisa di-reverse. <strong>Pseudonymization</strong>: ganti identitas dengan kode/alias → masih bisa di-link kembali jika ada kunci. GDPR perlakukan keduanya berbeda dalam tingkat perlindungan.' },
+  { sess: 's12', q: 'Sebutkan langkah mitigasi bias dalam pengembangan AI!', a: '1) Audit dataset (diversity & representativeness). 2) Fairness metrics dalam evaluasi model. 3) Diverse development team. 4) Regular algorithmic audits. 5) Stakeholder feedback loop. 6) Transparency reporting.' },
+];
+
+// ═══════════════════════════════════════════════
+// QUIZ DATA
+// ═══════════════════════════════════════════════
+const quizData = [
+  // MULTIPLE CHOICE (type: 'mc')
+  { type: 'mc', topic: 'AI + IoT',
+    q: 'Manakah yang paling tepat menggambarkan konsep "AIoT"?',
+    opts: ['Penggunaan internet untuk menghubungkan semua perangkat', 'Integrasi kecerdasan buatan dengan jaringan perangkat IoT untuk pengolahan data cerdas', 'Platform cloud untuk menyimpan data sensor', 'Protokol komunikasi antar device IoT'],
+    ans: 1,
+    exp: 'AIoT = AI + IoT, di mana data dari sensor IoT diolah oleh algoritma AI untuk menghasilkan keputusan atau insight cerdas secara otomatis, bukan sekadar menghubungkan perangkat.' },
+
+  { type: 'mc', topic: 'Smart City',
+    q: 'Di bawah ini manakah yang termasuk komponen Smart Energy dalam Smart City?',
+    opts: ['CCTV dan sistem surveillance', 'Smart grid, integrasi energi terbarukan, dan EMS', 'E-government platform', 'Intelligent transportation system'],
+    ans: 1,
+    exp: 'Smart Energy mencakup smart grid (manajemen distribusi listrik digital), integrasi sumber terbarukan (solar, angin), dan Energy Management System untuk efisiensi konsumsi energi.' },
+
+  { type: 'mc', topic: 'Recommendation System',
+    q: 'Spotify menggunakan pendekatan apa untuk playlist "Discover Weekly"?',
+    opts: ['Hanya rule-based filtering', 'Gabungan collaborative filtering, NLP, dan audio analysis', 'Hanya content-based filtering berdasarkan genre', 'Manual kurasi oleh editor musik'],
+    ans: 1,
+    exp: 'Discover Weekly menggabungkan: (1) Collaborative filtering untuk menemukan user dengan selera serupa, (2) NLP untuk analisis konteks musik dari artikel/review, dan (3) Audio analysis untuk fitur akustik (tempo, key, dll).' },
+
+  { type: 'mc', topic: 'AI Bias',
+    q: 'Kasus COMPAS algorithm dalam sistem peradilan AS menunjukkan jenis bias apa?',
+    opts: ['Cultural bias karena perbedaan bahasa', 'Algorithmic bias yang menghasilkan disparitas rasial dalam prediksi residivisme', 'Data bias karena kekurangan data', 'Human bias dari hakim yang menggunakan sistem'],
+    ans: 1,
+    exp: 'COMPAS (ProPublica analysis) menunjukkan algorithmic bias dimana terdakwa kulit hitam secara tidak proporsional diklasifikasikan sebagai high-risk, padahal memiliki latar belakang kriminal yang sebanding dengan terdakwa kulit putih.' },
+
+  { type: 'mc', topic: 'Privacy',
+    q: 'Teknik mana yang paling sesuai untuk memungkinkan analisis data kesehatan kolektif TANPA mengekspos data individu?',
+    opts: ['Enkripsi AES-256', 'Differential Privacy', 'Access Control Lists', 'Two-Factor Authentication'],
+    ans: 1,
+    exp: 'Differential Privacy memastikan bahwa menambah/menghapus satu individu dari dataset tidak signifikan mengubah hasil analisis, sehingga data individu terlindungi sambil tetap memungkinkan statistik kolektif yang berguna.' },
+
+  { type: 'mc', topic: 'AI Healthcare',
+    q: 'Manakah pernyataan yang PALING tepat tentang AI dalam drug discovery?',
+    opts: ['AI hanya bisa digunakan untuk uji klinis tahap akhir', 'AI mempercepat identifikasi kandidat obat dengan menganalisis data molekuler dan memprediksi efektivitas/keamanan', 'AI menggantikan seluruh peran ilmuwan dalam penelitian obat', 'AI hanya berguna untuk distribusi obat, bukan penelitian'],
+    ans: 1,
+    exp: 'AI/ML menganalisis data molekuler untuk mengidentifikasi senyawa potensial, memprediksi interaksi obat-protein, dan memfilter kandidat obat jauh lebih cepat dari metode tradisional — menghemat waktu dan biaya signifikan.' },
+
+  { type: 'mc', topic: 'NPC AI',
+    q: 'Finite State Machine (FSM) paling cocok untuk NPC dengan karakteristik seperti apa?',
+    opts: ['NPC dengan ribuan kemungkinan perilaku yang kompleks', 'NPC dengan perilaku sederhana dan terbatas seperti penjaga berpatroli', 'NPC yang harus belajar dari interaksi pemain', 'NPC dalam game open-world dengan lingkungan dinamis'],
+    ans: 1,
+    exp: 'FSM ideal untuk NPC dengan perilaku terbatas dan terstruktur: state (idle/patrol/alert/chase) dengan transisi jelas berdasarkan kondisi. Untuk kompleksitas tinggi, Behavior Tree atau ML lebih sesuai.' },
+
+  { type: 'mc', topic: 'Explainable AI',
+    q: 'Apa "black-box problem" dalam konteks AI?',
+    opts: ['AI yang hanya bekerja di sistem operasi tertentu', 'Ketidakmampuan untuk memahami dan menjelaskan bagaimana AI mencapai keputusannya', 'Masalah performa AI di lingkungan gelap', 'AI yang menyimpan data secara terenkripsi'],
+    ans: 1,
+    exp: 'Black-box problem: model deep learning yang kompleks tidak bisa menjelaskan "mengapa" menghasilkan output tertentu. Ini masalah besar untuk XAI (Explainable AI) karena akuntabilitas, kepercayaan, dan regulasi (GDPR mewajibkan penjelasan).' },
+
+  { type: 'mc', topic: 'AI Regulation',
+    q: 'Prinsip "data minimization" dalam GDPR berarti?',
+    opts: ['Menyimpan data sesedikit mungkin untuk menghemat storage', 'Mengumpulkan hanya data yang diperlukan untuk tujuan tertentu dan tidak menyimpannya lebih lama dari kebutuhan', 'Menggunakan kompresi data untuk efisiensi', 'Membatasi jumlah pengguna yang bisa mengakses data'],
+    ans: 1,
+    exp: 'Data minimization = purposeful collection: hanya kumpulkan data yang relevan dan perlu untuk tujuan spesifik yang dinyatakan, dan hapus setelah tujuan tercapai. Ini bertentangan dengan praktik "collect everything" yang umum di industri tech.' },
+
+  { type: 'mc', topic: 'AlphaGo',
+    q: 'Apa inovasi kunci AlphaGo Zero dibanding AlphaGo versi pertama?',
+    opts: ['Menggunakan hardware yang lebih canggih', 'Belajar tanpa data game manusia sama sekali, hanya melalui self-play dari awal', 'Memiliki lebih banyak parameter neural network', 'Dibuat oleh tim yang berbeda'],
+    ans: 1,
+    exp: 'AlphaGo Zero = tabula rasa learning: tidak menggunakan satupun data game manusia, dimulai dari random play, dan melalui reinforcement learning self-play mencapai level melampaui AlphaGo original dalam 40 hari.' },
+
+  // CASE STUDY (type: 'case')
+  { type: 'case', topic: 'AI + IoT Solution',
+    scenario: 'Sebuah rumah sakit daerah di Sulawesi Tengah ingin meningkatkan efisiensi operasional. Mereka memiliki masalah: (1) antrian panjang pendaftaran pasien, (2) kehabisan stok obat mendadak, dan (3) tingginya pasien readmission untuk penyakit diabetes. Rumah sakit memiliki anggaran terbatas dan infrastruktur internet yang belum stabil.',
+    q: 'Rancang solusi AI+IoT yang komprehensif untuk rumah sakit tersebut. Jelaskan teknologi yang digunakan, cara kerjanya, manfaat yang diharapkan, dan tantangan implementasinya!',
+    modelAns: `<strong>Solusi Terintegrasi RS Daerah:</strong><br><br>
+<strong>1. Antrian Digital + Chatbot (Masalah #1)</strong><br>
+Implementasi sistem pendaftaran online berbasis chatbot NLP (WhatsApp/SMS) untuk daerah dengan keterbatasan smartphone. Antrian virtual dengan estimasi waktu tunggu real-time. <em>Manfaat</em>: kurangi waktu tunggu 40-60%, hemat tenaga admin.<br><br>
+<strong>2. Smart Inventory dengan IoT Sensor (Masalah #2)</strong><br>
+Sensor RFID/barcode di gudang obat → ML prediksi kebutuhan stok berdasarkan historis pasien, musim, dan epidemi lokal. Alert otomatis saat stok di bawah threshold. <em>Manfaat</em>: eliminasi stockout, kurangi pemborosan obat kadaluarsa.<br><br>
+<strong>3. Remote Monitoring Diabetesi (Masalah #3)</strong><br>
+Wearable glukometer murah (IoT) untuk pasien pulang → data kirim via SMS/LoRaWAN (tidak butuh internet stabil) → AI deteksi tren berbahaya → nurse coordinator follow-up. <em>Manfaat</em>: kurangi readmission 20-30%.<br><br>
+<strong>Tantangan:</strong> konektivitas internet tidak stabil → gunakan edge computing + offline-first design. Literasi digital rendah → pelatihan staf dan desain UI sederhana. Biaya → mulai dengan 1 solusi, scale bertahap.` },
+
+  { type: 'case', topic: 'AI Ethics in Finance',
+    scenario: 'Sebuah startup fintech Indonesia meluncurkan aplikasi kredit mikro berbasis AI (pinjaman Rp500K-5jt). Algoritma mereka menggunakan data: riwayat transaksi, lokasi, media sosial, kontak HP, dan pola penggunaan smartphone. Terdapat temuan internal bahwa peminjam dari kota kecil dan wanita pekerja informal memiliki tingkat penolakan 3x lebih tinggi meski memiliki kemampuan bayar yang baik.',
+    q: 'Identifikasi permasalahan etika AI pada kasus ini. Gunakan konsep bias, fairness, dan regulasi yang relevan. Sarankan langkah perbaikan konkret!',
+    modelAns: `<strong>Identifikasi Masalah Etika:</strong><br><br>
+<strong>1. Data Bias</strong>: Data training kemungkinan bias — mayoritas peminjam historis dari kota besar (representasi tidak merata). Data media sosial dan kontak HP mengandung proxy diskriminasi (lokasi, pekerjaan).<br><br>
+<strong>2. Algorithmic Bias</strong>: Model menghasilkan disparate impact — penolakan 3x lebih tinggi untuk kelompok sah (wanita informal, kota kecil) = indirect discrimination berdasarkan demographic parity metric.<br><br>
+<strong>3. Pelanggaran Regulasi</strong>: OJK (POJK 77/2016 & 10/2022) mengatur keadilan penilaian kredit. UU PDP No. 27/2022 = penggunaan data kontak HP dan medsos tanpa consent spesifik berpotensi melanggar. GDPR analog Indonesia mensyaratkan purpose limitation.<br><br>
+<strong>Langkah Perbaikan:</strong><br>
+① Fairness audit: hitung demographic parity, equalized odds lintas segmen. ② Re-training dengan diverse data, remove/proxy sensitive attributes. ③ Human review untuk borderline cases dari segmen under-represented. ④ Transparent scoring: beritahu alasan penolakan. ⑤ Consent ulang penggunaan data medsos. ⑥ Alternative credit scoring berbasis cash flow, bukan proxy proxy diskriminatif.` },
+
+  { type: 'case', topic: 'AI + IoT Smart City',
+    scenario: 'Kota Bandung ingin mengimplementasikan sistem manajemen lalu lintas berbasis AI + IoT. Rencana: 500 kamera AI di persimpangan, sensor kepadatan di jalan, dan sistem lampu lalu lintas adaptif yang dikendalikan AI. Data dikumpulkan: video kendaraan, plat nomor, pola perjalanan warga.',
+    q: 'Analisis solusi ini dari sisi teknis (bagaimana cara kerjanya?) DAN sisi etika (apa risiko privasi dan bagaimana mitigasinya?)',
+    modelAns: `<strong>Aspek Teknis:</strong><br>
+Computer Vision analisis umpan kamera real-time → deteksi jumlah kendaraan, kecepatan, tipe. IoT sensor tambahkan data kepadatan agregat. AI (reinforcement learning) optimalkan siklus lampu merah secara dinamis berdasarkan kondisi aktual vs jadwal kaku. Data historis → prediksi kemacetan untuk rute alternatif (integrasi Google Maps/Waze).<br><br>
+<strong>Risiko Etika & Privasi:</strong><br>
+• <em>Mass surveillance</em>: rekaman wajah warga tanpa consent = pelanggaran privasi signifikan<br>
+• <em>Data security</em>: 500+ kamera = permukaan serangan siber luas, data plat nomor sensitif<br>
+• <em>Function creep</em>: data traffic bisa disalahgunakan untuk tracking aktivitas warga<br>
+• <em>Algorithmic profiling</em>: pola perjalanan bisa mengungkap kebiasaan sensitif<br><br>
+<strong>Mitigasi:</strong><br>
+① Anonymization real-time: blur wajah & plat nomor, simpan hanya data agregat. ② Data retention policy: hapus video dalam 24-72 jam. ③ Transparency publik: apa data dikumpulkan, siapa bisa akses, untuk apa. ④ Independent audit tahunan. ⑤ Regulatory compliance: konsultasi Komnas HAM dan Kemkominfo sebelum deploy.` },
+
+  { type: 'case', topic: 'AI in Healthcare',
+    scenario: 'Sebuah rumah sakit tipe B di Surabaya ingin mengadopsi sistem AI untuk membaca hasil rontgen dada (chest X-ray) guna deteksi TB dan pneumonia. Vendor mengklaim akurasi 94%. Dokter radiologi khawatir tentang posisi mereka dan tanggung jawab hukum jika AI salah.',
+    q: 'Bagaimana rumah sakit seharusnya mengimplementasikan AI ini? Diskusikan model kolaborasi manusia-AI yang tepat, isu akuntabilitas, dan pertimbangan etika yang relevan!',
+    modelAns: `<strong>Model Implementasi: Human-in-the-Loop</strong><br>
+AI berperan sebagai "second reader"/decision support, BUKAN pengganti dokter. Workflow: AI analisis X-ray → flag abnormalities dengan confidence score → radiolog review hasil AI + X-ray asli → keputusan final tetap di tangan dokter.<br><br>
+<strong>Akuntabilitas Hukum:</strong><br>
+Tanggung jawab tetap pada dokter yang menandatangani hasil — AI hanyalah alat bantu. Perlu perjanjian vendor yang jelas: jika AI error menyebabkan misdiagnosis, liability vendor vs RS perlu dikontrakkan. Dokumentasikan bahwa AI digunakan sebagai tool, bukan decision maker.<br><br>
+<strong>Pertimbangan Etika:</strong><br>
+• Informed consent pasien bahwa AI terlibat dalam analisis. • Validasi lokal: akurasi 94% di dataset mana? Perlu validasi pada populasi Surabaya/Indonesia (distribusi TB berbeda). • Bias training data: apakah representatif untuk pasien Asia? • Transparansi pasien: hak untuk meminta second opinion manusia.<br><br>
+<strong>Rekomendasi:</strong><br>
+① Pilot 3 bulan dengan monitoring ketat (compare AI vs dokter). ② Training staf tentang interpretasi output AI dan batasannya. ③ Feedback loop: kasus di mana AI salah → kirim ke vendor untuk re-training. ④ Radiolog fokus ke kasus kompleks yang AI kurang yakin → peran bergeser ke quality control.` },
+
+  { type: 'case', topic: 'Blockchain + AI',
+    scenario: 'Sebuah perusahaan logistik ekspor ikan tuna dari Maluku ingin meningkatkan transparansi rantai pasok menggunakan teknologi AI + Blockchain. Mereka ingin memastikan kesegaran ikan terpantau dari nelayan hingga restoran di Jepang.',
+    q: 'Rancang solusi end-to-end menggunakan AI + IoT + Blockchain untuk kasus ini. Jelaskan arsitektur, komponen teknologi, dan bagaimana solusi ini mengatasi masalah trust dan traceability!',
+    modelAns: `<strong>Arsitektur End-to-End:</strong><br><br>
+<strong>Layer 1 — IoT Data Collection:</strong><br>
+Sensor suhu/kelembaban di palka kapal nelayan → transmit via satellite IoT. QR code/RFID unik per batch ikan yang di-scan setiap perpindahan tangan. GPS tracking kapal dan kontainer.<br><br>
+<strong>Layer 2 — AI Processing:</strong><br>
+ML model prediksi kesegaran berdasarkan data suhu time-series (freshness score 0-100). Computer Vision di packing house → deteksi kualitas visual ikan. Anomaly detection: identifikasi jika rantai dingin terputus.<br><br>
+<strong>Layer 3 — Blockchain (Consortium/Hyperledger):</strong><br>
+Setiap event (tangkap → sortir → pack → ship → custom → restoran) di-record di blockchain sebagai immutable transaction. Smart contract otomatis: jika freshness score <70, trigger alert ke buyer dan hold pembayaran.<br><br>
+<strong>Trust & Traceability:</strong><br>
+Restoran di Jepang scan QR → lihat seluruh riwayat: kapan ditangkap, suhu selama perjalanan, freshness score AI, sertifikasi. Tidak bisa dipalsukan karena blockchain immutable. Sertifikasi halal dan sustainability terotomasi via smart contract.` },
+
+  { type: 'case', topic: 'AI in Education',
+    scenario: 'Sebuah universitas swasta ingin menggunakan AI untuk mendeteksi mahasiswa yang berisiko dropout. Sistem akan menganalisis: kehadiran, nilai, aktivitas LMS, bahkan pola login jam malam dan waktu pengumpulan tugas. Jika teridentifikasi, dosen wali akan otomatis dihubungi.',
+    q: 'Evaluasi sistem ini menggunakan FAITH framework (Fairness, Accuracy, Integrity, Transparency, Human-Centered). Apa yang perlu diperbaiki sebelum sistem ini layak digunakan?',
+    modelAns: `<strong>Evaluasi FAITH:</strong><br><br>
+<strong>Fairness ⚠️</strong>: Risiko bias terhadap mahasiswa yang bekerja (login jam malam ≠ dropout risk, tapi work-life balance). Mahasiswa dari keluarga miskin mungkin punya pola tidak teratur bukan karena malas. Perlu validasi fairness lintas demographic.<br><br>
+<strong>Accuracy ⚠️</strong>: Akurasi prediksi harus diuji secara lokal — data mahasiswa universitas ini, bukan data internasional. False positive (salah label dropout) berbahaya bagi stigma mahasiswa.<br><br>
+<strong>Integrity ✅/⚠️</strong>: Penggunaan data aktivitas LMS dan kehadiran wajar. Namun pola login jam malam = gray area privasi.<br><br>
+<strong>Transparency ❌</strong>: Apakah mahasiswa tahu mereka dimonitor sistem AI ini? Perlu disclosed di kebijakan privasi universitas dan informed consent saat onboarding.<br><br>
+<strong>Human-Centered ⚠️</strong>: Notifikasi otomatis ke dosen wali baik, tapi perlu dipastikan <em>mahasiswa</em> yang dihubungi duluan, bukan langsung orang tua — otonomi mahasiswa harus dihormati.<br><br>
+<strong>Rekomendasi Perbaikan:</strong> Transparency disclosure di awal semester. Human review sebelum label "at-risk" dibagikan. Opt-in consent untuk monitoring ekstensif. Feedback loop agar mahasiswa bisa dispute label. Hindari data yang terlalu intrusif (jam login malam kurang relevan vs nilai).` },
+
+  // ETHICAL REFLECTION (type: 'ethics')
+  { type: 'ethics', topic: 'Etika AI',
+    q: 'Apakah penggunaan AI dalam sistem rekrutmen pegawai sepenuhnya etis? Jelaskan posisimu, sertai argumen dan counter-argument!',
+    modelAns: `<strong>Posisi yang dipertimbangkan:</strong><br><br>
+AI rekrutmen bisa <em>lebih adil</em> dari manusia (menghilangkan bias subyektif HRD) NAMUN juga bisa <em>lebih diskriminatif</em> jika tidak dirancang dengan benar.<br><br>
+<strong>Argumen Pro:</strong> Konsistensi evaluasi antar kandidat. Eliminasi affinity bias (pilih kandidat yang "mirip" pewawancara). Efisiensi screening ratusan aplikasi.<br><br>
+<strong>Argumen Kontra:</strong> Kasus Amazon: AI dilatih data rekrutmen historis yang bias gender → sistem perpetuate diskriminasi. AI tidak bisa menangkap "potensi" yang tidak terlihat di CV. Kandidat berhak tahu mengapa ditolak (right to explanation - GDPR).<br><br>
+<strong>Refleksi:</strong> Etis jika: data training diverse dan representatif, ada human review untuk shortlist akhir, kandidat di-inform tentang penggunaan AI, dan ada mekanisme appeal. Tidak etis jika digunakan sebagai keputusan final tanpa pengawasan manusia. Transparansi dan akuntabilitas adalah kunci.` },
+
+  { type: 'ethics', topic: 'Privasi vs Keamanan',
+    q: 'Dalam konteks Smart City, apakah surveillance massal menggunakan AI (kamera, facial recognition) dapat dibenarkan demi keamanan publik? Diskusikan trade-off antara privasi dan keamanan!',
+    modelAns: `<strong>Trade-off Inti:</strong><br>
+Keamanan publik vs hak privasi individu — keduanya adalah nilai yang sah dan penting.<br><br>
+<strong>Argumen Pro-Surveillance:</strong><br>
+Deterrence kriminalitas, penyelesaian kasus lebih cepat, manajemen kerumunan event besar, pencarian orang hilang.<br><br>
+<strong>Argumen Kontra:</strong><br>
+• <em>Chilling effect</em>: orang berubah perilaku karena tahu diawasi → mengurangi kebebasan berekspresi. • <em>Function creep</em>: data keamanan bisa disalahgunakan untuk represi politik. • <em>Akurasi</em>: facial recognition memiliki error rate lebih tinggi untuk kulit berwarna dan wanita. • <em>Consent</em>: warga tidak pernah consent untuk diidentifikasi di ruang publik.<br><br>
+<strong>Posisi Seimbang:</strong><br>
+Tidak harus pilih salah satu. Prinsip proporsionalitas: surveillance hanya di area berisiko tinggi dengan oversight independen. Anonymization wajib (blur wajah kecuali ada warrant hukum). Citizen oversight board. Sunset clause — kebijakan dievaluasi berkala. Facial recognition seharusnya banned dari penggunaan preventif (hanya boleh post-crime investigation dengan izin pengadilan).` },
+
+  { type: 'ethics', topic: 'AI & Ketenagakerjaan',
+    q: 'Jika AI terbukti dapat menggantikan 30% pekerjaan administratif di perusahaanmu, apakah keputusan untuk mengotomasi tersebut etis? Siapa yang bertanggung jawab atas nasib karyawan yang terdampak?',
+    modelAns: `<strong>Kompleksitas Etis:</strong><br>
+Dari perspektif perusahaan, otomasi adalah keputusan bisnis yang sah. Dari perspektif karyawan, ini adalah gangguan hidup yang signifikan.<br><br>
+<strong>Stakeholder Analysis:</strong><br>
+• <em>Perusahaan</em>: efisiensi, competitiveness, return to shareholders. • <em>Karyawan terdampak</em>: kehilangan pendapatan, identitas, tujuan. • <em>Masyarakat</em>: jika meluas, potensi pengangguran struktural dan ketimpangan.<br><br>
+<strong>Tanggung Jawab Berlapis:</strong><br>
+<em>Perusahaan</em>: wajib reskilling/upskilling yang bermakna (bukan sekedar formalitas), early warning yang cukup, severance yang adil, prioritas redeployment internal sebelum PHK. <em>Pemerintah</em>: regulasi transisi, jaring pengaman sosial, kurikulum pendidikan relevan AI. <em>Pengembang AI</em>: desain augmentasi (bantu manusia) bukan pure replacement jika memungkinkan.<br><br>
+<strong>Refleksi Etis:</strong><br>
+Keputusan otomasi ETIS jika dibarengi tanggung jawab sosial yang konkret — bukan hanya keuntungan pemegang saham. "Move fast and break things" tidak applicable ketika yang "rusak" adalah mata pencaharian manusia. Etika bisnis menuntut perencanaan transisi yang manusiawi.` },
+];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let currentCards = [...flashcards];
+let currentCardIndex = 0;
+let currentQuiz = [];
+let currentQuizIndex = 0;
+let quizCorrect = 0;
+let quizWrong = 0;
+let quizFilter = 'all';
+let selectedOption = null;
+let answered = false;
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const sectionIndex = { overview: 0, summary: 1, flashcard: 2, quiz: 3 };
+  document.querySelectorAll('.nav-btn')[sectionIndex[id]]?.classList.add('active');
+
+  if (id === 'flashcard') renderFlashcard();
+  if (id === 'summary') renderSummary('all');
+}
+
+// ═══════════════════════════════════════════════
+// SUMMARY
+// ═══════════════════════════════════════════════
+function renderSummary(filter) {
+  const grid = document.getElementById('summary-grid');
+  const items = filter === 'all' ? summaryData : summaryData.filter(s => s.sess === filter);
+  grid.innerHTML = items.map(item => `
+    <div class="summary-card">
+      <div class="card-topic">${item.topic}</div>
+      <div class="card-title">${item.title}</div>
+      <div class="card-body">${item.body}</div>
+      <div class="tag-row">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+function filterSummary(sess, btn) {
+  document.querySelectorAll('#summary-tabs .sess-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSummary(sess);
+}
+
+// ═══════════════════════════════════════════════
+// FLASHCARD
+// ═══════════════════════════════════════════════
+function filterFlashcards() {
+  const f = document.getElementById('fc-filter').value;
+  currentCards = f === 'all' ? [...flashcards] : flashcards.filter(c => c.sess === f);
+  currentCardIndex = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const card = currentCards[currentCardIndex];
+  document.getElementById('fc-question').textContent = card.q;
+  document.getElementById('fc-answer').innerHTML = card.a;
+  document.getElementById('fc-progress').textContent = `Kartu ${currentCardIndex + 1} dari ${currentCards.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function nextCard() {
+  currentCardIndex = (currentCardIndex + 1) % currentCards.length;
+  renderFlashcard();
+}
+
+function prevCard() {
+  currentCardIndex = (currentCardIndex - 1 + currentCards.length) % currentCards.length;
+  renderFlashcard();
+}
+
+function shuffleCards() {
+  currentCards = [...currentCards].sort(() => Math.random() - 0.5);
+  currentCardIndex = 0;
+  renderFlashcard();
+}
+
+// ═══════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════
+function startQuiz(filter, btn) {
+  document.querySelectorAll('#quiz-tabs .sess-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  quizFilter = filter;
+
+  if (filter === 'all') currentQuiz = [...quizData].sort(() => Math.random() - 0.5);
+  else if (filter === 'mc') currentQuiz = quizData.filter(q => q.type === 'mc').sort(() => Math.random() - 0.5);
+  else if (filter === 'case') currentQuiz = quizData.filter(q => q.type === 'case');
+  else if (filter === 'ethics') currentQuiz = quizData.filter(q => q.type === 'ethics');
+
+  currentQuizIndex = 0;
+  quizCorrect = 0;
+  quizWrong = 0;
+  document.getElementById('score-screen').classList.remove('show');
+  document.getElementById('quiz-area').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (currentQuizIndex >= currentQuiz.length) {
+    showScore();
+    return;
+  }
+
+  const q = currentQuiz[currentQuizIndex];
+  answered = false;
+  selectedOption = null;
+
+  const pct = (currentQuizIndex / currentQuiz.length) * 100;
+  document.getElementById('quiz-fill').style.width = pct + '%';
+  document.getElementById('quiz-meta').textContent = `Soal ${currentQuizIndex + 1} dari ${currentQuiz.length}`;
+  document.getElementById('quiz-score-display').textContent = `✅ ${quizCorrect} | ❌ ${quizWrong}`;
+
+  const badge = document.getElementById('quiz-badge');
+  if (q.type === 'mc') { badge.textContent = 'Multiple Choice (25%)'; badge.className = 'quiz-type-badge badge-mc'; }
+  else if (q.type === 'case') { badge.textContent = 'Case Study (60%)'; badge.className = 'quiz-type-badge badge-case'; }
+  else { badge.textContent = 'Ethical Reflection (15%)'; badge.className = 'quiz-type-badge badge-ethics'; }
+
+  document.getElementById('quiz-question').textContent = q.q;
+
+  const scenario = document.getElementById('quiz-scenario');
+  if (q.scenario) { scenario.innerHTML = '<strong>📋 Skenario:</strong><br>' + q.scenario; scenario.style.display = 'block'; }
+  else scenario.style.display = 'none';
+
+  const optionsDiv = document.getElementById('quiz-options');
+  const openAnswer = document.getElementById('open-answer');
+  const submitBtn = document.getElementById('quiz-submit');
+  const nextBtn = document.getElementById('quiz-next');
+  const showModelBtn = document.getElementById('show-model');
+  const expDiv = document.getElementById('quiz-explanation');
+  const modelDiv = document.getElementById('model-answer');
+
+  expDiv.classList.remove('show');
+  modelDiv.classList.remove('show');
+  expDiv.innerHTML = '';
+  modelDiv.innerHTML = '';
+  nextBtn.style.display = 'none';
+  showModelBtn.style.display = 'none';
+
+  if (q.type === 'mc') {
+    optionsDiv.style.display = 'flex';
+    openAnswer.style.display = 'none';
+    submitBtn.style.display = 'none';
+    const letters = ['A', 'B', 'C', 'D'];
+    optionsDiv.innerHTML = q.opts.map((opt, i) => `
+      <button class="quiz-option" onclick="selectOption(${i})" data-index="${i}">
+        <span class="opt-letter">${letters[i]}.</span>
+        <span>${opt}</span>
+      </button>`).join('');
+  } else {
+    optionsDiv.style.display = 'none';
+    openAnswer.style.display = 'block';
+    openAnswer.value = '';
+    submitBtn.style.display = 'block';
+    submitBtn.textContent = 'Cek Jawaban';
+  }
+}
+
+function selectOption(idx) {
+  if (answered) return;
+  selectedOption = idx;
+  document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.quiz-option')[idx].classList.add('selected');
+  answered = true;
+
+  const q = currentQuiz[currentQuizIndex];
+  const opts = document.querySelectorAll('.quiz-option');
+
+  opts.forEach(o => o.disabled = true);
+  opts[q.ans].classList.add('correct');
+
+  const expDiv = document.getElementById('quiz-explanation');
+  if (idx === q.ans) {
+    quizCorrect++;
+    expDiv.innerHTML = `✅ <strong>Benar!</strong> ${q.exp}`;
+  } else {
+    quizWrong++;
+    opts[idx].classList.add('wrong');
+    expDiv.innerHTML = `❌ <strong>Salah.</strong> Jawaban benar: <strong>${['A','B','C','D'][q.ans]}</strong>. ${q.exp}`;
+  }
+  expDiv.classList.add('show');
+  document.getElementById('quiz-next').style.display = 'block';
+}
+
+function submitAnswer() {
+  const q = currentQuiz[currentQuizIndex];
+  const modelDiv = document.getElementById('model-answer');
+  document.getElementById('quiz-submit').style.display = 'none';
+  document.getElementById('show-model').style.display = 'block';
+  document.getElementById('quiz-next').style.display = 'block';
+  modelDiv.innerHTML = `<strong>💡 Poin-poin Jawaban Model:</strong><br><br>${q.modelAns}`;
+  answered = true;
+}
+
+function showModelAnswer() {
+  document.getElementById('model-answer').classList.add('show');
+  document.getElementById('show-model').style.display = 'none';
+}
+
+function nextQuestion() {
+  currentQuizIndex++;
+  renderQuestion();
+}
+
+function showScore() {
+  const pct = currentQuiz.filter(q => q.type === 'mc').length > 0
+    ? Math.round((quizCorrect / currentQuiz.filter(q => q.type === 'mc').length) * 100)
+    : null;
+
+  document.getElementById('score-screen').classList.add('show');
+  document.getElementById('quiz-card').style.display = 'none';
+  document.getElementById('quiz-fill').style.width = '100%';
+
+  if (pct !== null) {
+    document.getElementById('score-circle').textContent = pct + '%';
+    document.getElementById('score-label').textContent = pct >= 80 ? '🎉 Excellent!' : pct >= 60 ? '👍 Good Job!' : '💪 Keep Practicing!';
+    document.getElementById('score-sub').textContent = `MCQ: ${quizCorrect} benar dari ${currentQuiz.filter(q => q.type === 'mc').length} soal.`;
+  } else {
+    document.getElementById('score-circle').textContent = '✅';
+    document.getElementById('score-label').textContent = 'Soal Selesai!';
+    document.getElementById('score-sub').textContent = 'Bandingkan jawabanmu dengan kunci jawaban yang disediakan.';
+  }
+}
+
+function restartQuiz() {
+  document.getElementById('quiz-card').style.display = 'block';
+  startQuiz(quizFilter, document.querySelector('#quiz-tabs .sess-btn.active'));
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+renderSummary('all');
+renderFlashcard();
+</script>
+</body>
+</html>
